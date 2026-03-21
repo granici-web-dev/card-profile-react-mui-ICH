@@ -1,5 +1,6 @@
-import { Container, Card, Box, Typography, CardContent, Avatar } from '@mui/material';
+import { Container, Card, Box, Typography, CardContent, Avatar, CardActions, Tooltip, Button } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
+import LaptopIcon from '@mui/icons-material/Laptop';
 import { stringAvatar, OnlineBadge } from '../utils';
 
 function ProfileCard({ profileSettings }) {
@@ -7,16 +8,25 @@ function ProfileCard({ profileSettings }) {
     name,
     surname,
     avatarSize,
-    // buttonColor,
-    // buttonSize,
+    buttonColor,
+    buttonSize,
     isOnline,
     // cardVariant,
     // showAlert,
-    // role,
+    role,
     avatarImage,
   } = profileSettings;
 
   const fullName = `${name} ${surname}`.trim();
+
+  const hireButtonTextByRole = {
+    Developer: 'Submit a proposal',
+    Designer: 'Place an order',
+    Manager: 'Post a job vacancy',
+    Analytic: 'Offer an internship',
+  };
+
+  const hireButtonText = hireButtonTextByRole[role] || 'Post a job';
 
   const avatarEl = avatarImage ? (
     <Avatar src={avatarImage} sx={{ width: avatarSize, transition: 'all 0.3s ease' }} />
@@ -37,7 +47,7 @@ function ProfileCard({ profileSettings }) {
 
   return (
     <Container>
-      <Card>
+      <Card sx={{ p: 2 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px', mb: 2 }}>
           <PersonIcon sx={{ fontSize: '28px' }} />
           <Typography variant="h5">Profile card</Typography>
@@ -61,6 +71,36 @@ function ProfileCard({ profileSettings }) {
             </Box>
           </Box>
         </CardContent>
+
+        <Box
+          sx={{
+            display: 'inline-flex',
+            border: '1px solid',
+            borderColor: `${buttonColor}.main`,
+            borderRadius: '999px',
+            padding: '4px 16px',
+            alignItems: 'center',
+            gap: '8px',
+            mt: 1,
+            color: `${buttonColor}.main`,
+          }}>
+          <LaptopIcon fontSize="small" />
+          <Typography variant="body2">{role}</Typography>
+        </Box>
+
+        <CardActions sx={{mt: 2}}>
+          <Tooltip title="Click to write a message" arrow>
+            <Button variant="contained" color={buttonColor} size={buttonSize}>
+              Message
+            </Button>
+          </Tooltip>
+
+          <Tooltip title="Click to send a proposal" arrow>
+            <Button variant="outlined" color={buttonColor} size={buttonSize}>
+              {hireButtonText}
+            </Button>
+          </Tooltip>
+        </CardActions>
       </Card>
     </Container>
   );
