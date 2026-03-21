@@ -19,10 +19,14 @@ function App() {
     avatarImage: null,
   });
 
+  const update = (field, value) => {
+    setProfileSettings((prev) => ({ ...prev, [field]: value }));
+  };
+
   return (
-    <Container sx={{display: 'flex'}}>
-      <ProfileCard profileSettings={profileSettings} />
-      <SettingsCard profileSettings={profileSettings} setProfileSettings={setProfileSettings} />
+    <Container sx={{ display: 'flex' }}>
+      <ProfileCard profileSettings={profileSettings} update={update} />
+      <SettingsCard profileSettings={profileSettings} setProfileSettings={setProfileSettings} update={update} />
     </Container>
   );
 }

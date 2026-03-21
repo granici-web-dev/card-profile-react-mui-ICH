@@ -1,22 +1,33 @@
-import { Container, Card, CardContent, Box, TextField, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
-import LaptopIcon from '@mui/icons-material/Laptop';
+import {
+  Container,
+  Card,
+  CardContent,
+  Box,
+  TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Typography,
+  Slider,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Switch,
+} from '@mui/material';
 
-function SettingsCard({ profileSettings, setProfileSettings }) {
+function SettingsCard({ profileSettings, update }) {
   const {
     name,
     surname,
-    // avatarSize,
-    // buttonColor,
-    // buttonSize,
-    // isOnline,
-    // cardVariant,
-    // showAlert,
+    avatarSize,
+    buttonColor,
+    buttonSize,
+    isOnline,
+    cardVariant,
+    showAlert,
     role,
   } = profileSettings;
-
-  const update = (field, value) => {
-    setProfileSettings((prev) => ({ ...prev, [field]: value }));
-  };
 
   return (
     <Container>
@@ -52,6 +63,88 @@ function SettingsCard({ profileSettings, setProfileSettings }) {
               <MenuItem value="Manager">Manager</MenuItem>
               <MenuItem value="Analytic">Analytic</MenuItem>
             </Select>
+          </FormControl>
+
+          <Box sx={{ mt: 4 }}>
+            <Typography variant="body2" gutterBottom>
+              Size of Avatar: {avatarSize} px
+            </Typography>
+            <Slider
+              value={avatarSize}
+              min={24}
+              max={120}
+              onChange={(e) => update('avatarSize', e.target.value)}
+              color={buttonColor}
+            />
+          </Box>
+
+          <FormControl sx={{ mt: 4 }}>
+            <RadioGroup
+              row
+              value={buttonColor}
+              onChange={(e) => update('buttonColor', e.target.value)}>
+              <FormControlLabel value="primary" control={<Radio size="small" />} label="Primary" />
+              <FormControlLabel
+                value="secondary"
+                control={<Radio size="small" />}
+                label="Secondary"
+              />
+              <FormControlLabel value="success" control={<Radio size="small" />} label="Success" />
+              <FormControlLabel value="error" control={<Radio size="small" />} label="Error" />
+            </RadioGroup>
+          </FormControl>
+
+          <FormControl sx={{ mt: 4 }}>
+            <RadioGroup
+              row
+              value={buttonSize}
+              onChange={(e) => update('buttonSize', e.target.value)}>
+              <FormControlLabel value="small" control={<Radio size="small" />} label="Small" />
+              <FormControlLabel value="medium" control={<Radio size="small" />} label="Medium" />
+              <FormControlLabel value="large" control={<Radio size="small" />} label="Large" />
+            </RadioGroup>
+          </FormControl>
+
+          <Box sx={{ mt: 2, display: 'flex', gap: 4 }}>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={isOnline}
+                  onChange={(e) => update('isOnline', e.target.checked)}
+                  color={buttonColor}
+                />
+              }
+              label="Online status"
+            />
+
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={showAlert}
+                  onChange={(e) => update('showAlert', e.target.checked)}
+                  color={buttonColor}
+                />
+              }
+              label="Show Alert"
+            />
+          </Box>
+
+          <FormControl sx={{ mt: 4 }}>
+            <RadioGroup
+              row
+              value={cardVariant}
+              onChange={(e) => update('cardVariant', e.target.value)}>
+              <FormControlLabel
+                value="elevation"
+                control={<Radio size="small" />}
+                label="Card with shadow"
+              />
+              <FormControlLabel
+                value="outlined"
+                control={<Radio size="small" />}
+                label="Card with border"
+              />
+            </RadioGroup>
           </FormControl>
         </CardContent>
       </Card>

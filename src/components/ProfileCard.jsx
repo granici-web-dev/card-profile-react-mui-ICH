@@ -1,9 +1,20 @@
-import { Container, Card, Box, Typography, CardContent, Avatar, CardActions, Tooltip, Button } from '@mui/material';
+import {
+  Container,
+  Card,
+  Box,
+  Typography,
+  CardContent,
+  Avatar,
+  CardActions,
+  Tooltip,
+  Button,
+} from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import { stringAvatar, OnlineBadge } from '../utils';
+import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 
-function ProfileCard({ profileSettings }) {
+function ProfileCard({ profileSettings, update }) {
   const {
     name,
     surname,
@@ -11,7 +22,7 @@ function ProfileCard({ profileSettings }) {
     buttonColor,
     buttonSize,
     isOnline,
-    // cardVariant,
+    cardVariant,
     // showAlert,
     role,
     avatarImage,
@@ -45,9 +56,19 @@ function ProfileCard({ profileSettings }) {
     avatarEl
   );
 
+  const handleFileUpload = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        update('avatarImage', reader.result);
+      };
+      reader.readAsDataURL(file);
+    };
+
   return (
     <Container>
-      <Card sx={{ p: 2 }}>
+      <Card sx={{ p: 2 }} variant={cardVariant}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px', mb: 2 }}>
           <PersonIcon sx={{ fontSize: '28px' }} />
           <Typography variant="h5">Profile card</Typography>
@@ -70,6 +91,10 @@ function ProfileCard({ profileSettings }) {
               </Typography>
             </Box>
           </Box>
+          <Button variant="outlined" component="label" startIcon={<PhotoCameraIcon />} size="small">
+            Upload Photo
+            <input type="file" hidden accept="image/*" onChange={handleFileUpload} />
+          </Button>
         </CardContent>
 
         <Box
@@ -88,7 +113,7 @@ function ProfileCard({ profileSettings }) {
           <Typography variant="body2">{role}</Typography>
         </Box>
 
-        <CardActions sx={{mt: 2}}>
+        <CardActions sx={{ mt: 2 }}>
           <Tooltip title="Click to write a message" arrow>
             <Button variant="contained" color={buttonColor} size={buttonSize}>
               Message
