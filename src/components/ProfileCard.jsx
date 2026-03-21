@@ -8,6 +8,7 @@ import {
   CardActions,
   Tooltip,
   Button,
+  Alert,
 } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
 import LaptopIcon from '@mui/icons-material/Laptop';
@@ -23,7 +24,7 @@ function ProfileCard({ profileSettings, update }) {
     buttonSize,
     isOnline,
     cardVariant,
-    // showAlert,
+    showAlert,
     role,
     avatarImage,
   } = profileSettings;
@@ -57,14 +58,14 @@ function ProfileCard({ profileSettings, update }) {
   );
 
   const handleFileUpload = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        update('avatarImage', reader.result);
-      };
-      reader.readAsDataURL(file);
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      update('avatarImage', reader.result);
     };
+    reader.readAsDataURL(file);
+  };
 
   return (
     <Container>
@@ -126,6 +127,36 @@ function ProfileCard({ profileSettings, update }) {
             </Button>
           </Tooltip>
         </CardActions>
+
+        {showAlert && (
+          <Box sx={{ mt: 4 }}>
+            <Alert
+              severity="info"
+              action={
+                <Button color="inherit" size="small" onClick={() => alert('Thanks, for reading')}>
+                  OK
+                </Button>
+              }
+              sx={{ animation: 'pulse 2s infinite' }}>
+              Don't forget to upload an avatar
+            </Alert>
+
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 1 }}>
+              <Alert severity="success">
+                Great! MUI is working
+              </Alert>
+              <Alert severity="info">
+                Try changing the colour of the buttons
+              </Alert>
+              <Alert severity="warning">
+                Don’t forget the accessories
+              </Alert>
+              <Alert severity="error">
+                No mistakes, everything's fine!
+              </Alert>
+            </Box>
+          </Box>
+        )}
       </Card>
     </Container>
   );
