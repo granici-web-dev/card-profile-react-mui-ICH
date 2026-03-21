@@ -43,7 +43,7 @@ function ProfileCard({ profileSettings, update }) {
   const avatarEl = avatarImage ? (
     <Avatar src={avatarImage} sx={{ width: avatarSize, transition: 'all 0.3s ease' }} />
   ) : (
-    <Avatar {...stringAvatar(fullName || 'Name Surname')} />
+    <Avatar {...stringAvatar(fullName || 'Name Surname', avatarSize)} />
   );
 
   const avatarWithBadge = isOnline ? (

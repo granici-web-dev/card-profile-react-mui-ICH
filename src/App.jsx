@@ -10,12 +10,12 @@ function App() {
     name: '',
     surname: '',
     avatarSize: null,
-    buttonColor: '',
-    buttonSize: '',
+    buttonColor: 'primary',
+    buttonSize: 'medium',
     isOnline: false,
-    cardVariant: '',
+    cardVariant: 'elevation',
     showAlert: false,
-    role: '',
+    role: 'Developer',
     avatarImage: null,
   });
 
@@ -24,7 +24,7 @@ function App() {
   };
 
   return (
-    <Container sx={{ display: 'flex' }}>
+    <Container sx={{ display: 'flex'}}>
       <ProfileCard profileSettings={profileSettings} update={update} />
       <SettingsCard profileSettings={profileSettings} setProfileSettings={setProfileSettings} update={update} />
     </Container>
